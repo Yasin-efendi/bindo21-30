@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal - Bahasa Indonesia Kelas 6</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #185a9d 0%, #43cea2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .btn-custom {
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-primary-custom {
+            background: linear-gradient(45deg, #185a9d, #43cea2);
+            border: none;
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background: linear-gradient(45deg, #43cea2, #185a9d);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(24, 90, 157, 0.4);
+        }
+        .btn-success-custom {
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            border: none;
+            color: white;
+        }
+        .btn-success-custom:hover {
+            background: linear-gradient(45deg, #38ef7d, #11998e);
+            transform: scale(1.05);
+        }
+        .question-number {
+            background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 50px;
+            padding: 8px 25px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .option-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .option-card:hover {
+            border-color: #185a9d;
+            background: #f0f4f9;
+            transform: translateX(10px);
+        }
+        .option-card.selected {
+            border-color: #185a9d;
+            background: linear-gradient(135deg, #185a9d20, #43cea220);
+            box-shadow: 0 5px 15px rgba(24, 90, 157, 0.2);
+        }
+        .option-card input[type="radio"] {
+            display: none;
+        }
+        .nav-btn {
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #185a9d10, #43cea210);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #185a9d, #43cea2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: white;
+            font-size: 2.5em;
+            font-weight: 700;
+            box-shadow: 0 20px 40px rgba(24, 90, 157, 0.3);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .welcome-icon {
+            font-size: 4rem;
+            background: linear-gradient(45deg, #185a9d, #43cea2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .badge-soal {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .question-text {
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+        .clue-box {
+            background: #f8f9fa;
+            border-left: 4px solid #185a9d;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-style: italic;
+            border-radius: 0 10px 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div id="page1" class="card p-5 fade-in">
+                    <div class="text-center">
+                        <div class="welcome-icon">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <h2 class="fw-bold mb-4" style="background: linear-gradient(45deg, #185a9d, #43cea2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            Latihan Bahasa Indonesia
+                        </h2>
+                        <p class="text-muted mb-4">Try Out US - Soal Nomor 21-30</p>
+                        
+                        <div class="alert alert-primary text-start mb-4">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Materi Latihan (Soal 11-20):</strong>
+                            <ul class="mt-2 mb-0 small">
+                                <li>Makna tersurat</li>
+                                <li>Pantun</li>
+                                <li>Tanda Baca</li>
+                                <li>Gagasan dan Topik Tulisan</li>
+                                <li>Ide pokok tulisan</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <i class="fas fa-user-edit fa-3x text-primary mb-3"></i>
+                            <h5>Silahkan masukkan nama</h5>
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" id="namaSiswa" class="form-control form-control-lg rounded-pill" placeholder="Annisa May Aurelia" required>
+                            <div class="invalid-feedback">Nama harus diisi untuk memulai!</div>
+                        </div>
+                        <button onclick="lanjutKeQuiz()" class="btn btn-primary-custom btn-custom px-5">
+                            <i class="fas fa-play me-2"></i>Mulai Ujian
+                        </button>
+                    </div>
+                </div>
+
+                <div id="page2" class="card p-4 fade-in" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold"><i class="fas fa-file-alt me-2 text-primary"></i>Lembar Soal</h4>
+                        <span class="badge bg-primary rounded-pill p-3" id="questionCounter">Soal 1/10</span>
+                    </div>
+                    
+                    <div class="alert alert-light border d-flex align-items-center mb-4" role="alert">
+                        <i class="fas fa-user-circle me-2 text-primary"></i>
+                        <span id="displayNama" class="fw-bold"></span>
+                        <span class="badge-soal ms-auto">Bahasa Indonesia</span>
+                    </div>
+
+                    <div id="soalContainer" class="mb-4">
+                        </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button onclick="prevSoal()" id="prevBtn" class="btn btn-outline-secondary nav-btn" disabled>
+                            <i class="fas fa-chevron-left me-2"></i>Kembali
+                        </button>
+                        <button onclick="nextSoal()" id="nextBtn" class="btn btn-primary-custom nav-btn">
+                            Lanjut<i class="fas fa-chevron-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="page3" class="card p-5 fade-in" style="display: none;">
+                    <div class="text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-trophy fa-4x" style="color: #ffd700;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-3">Latihan Selesai!</h2>
+                        <div class="result-card">
+                            <h4 class="mb-4">Selamat, <span id="hasilNama" class="fw-bold text-primary"></span>!</h4>
+                            <div class="score-circle" id="scoreCircle">0</div>
+                            <p class="h5 mt-3 mb-4 text-muted">Skor Anda</p>
+                            
+                            <div class="text-start mt-4" id="detailJawaban"></div>
+                            
+                            <div id="feedbackMessage" class="alert mt-3" role="alert"></div>
+                        </div>
+                        <div class="mt-4">
+                            <button onclick="resetUjian()" class="btn btn-primary-custom btn-custom">
+                                <i class="fas fa-sync-alt me-2"></i>Coba Lagi
+                            </button>
+                            <button onclick="lihatPembahasan()" class="btn btn-outline-dark btn-custom ms-2" disabled>
+                                <i class="fas fa-lightbulb me-2"></i>Pembahasan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPembahasan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title"><i class="fas fa-chalkboard-teacher me-2"></i>Kunci & Pembahasan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="pembahasanContent" style="background: #f1f3f5;">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const soalData = [
+            {
+                soal: `21. Perhatikan kutipan biografi berikut!<br>Ki Hajar Dewantara berasal dari lingkungan keluarga keraton Yogyakarta. Meskipun demikian, ia sangat rendah hati dan ingin dekat dengan rakyatnya. Beliau melepas gelar bangsawan "Raden Mas" agar dapat bebas bergaul dengan rakyat jelata. Perjuangan beliau dalam dunia pendidikan sangat besar, sehingga ia dijuluki sebagai Bapak Pendidikan Nasional. Baginya, pendidikan adalah kunci utama untuk memerdekakan bangsa.<br><br>Hal yang menarik dari diri Ki Hajar Dewantara dalam kutipan tersebut adalah ....`,
+                pilihan: [`A. Berasal dari keluarga keraton yang sangat kaya dan terkenal.`, `B. Memiliki gelar "Raden Mas" yang membuatnya dihormati penjajah.`, `C. Rela melepas gelar bangsawan demi bisa bergaul dan berjuang bersama rakyat.`, `D. Menjadi pahlawan karena sering memberikan uang kepada rakyat jelata.`],
+                kunci: "c",
+                pembahasan: "Kata 'tugas' memiliki makna sesuatu yang wajib dikerjakan atau perintah yang harus dilaksanakan. Sinonim yang paling tepat adalah 'perintah'."
+            },
+            {
+                soal: "22. Bacalah pantun berikut!<br>Ke hulu membuat pagar<br>Jangan lupa membawa gitar<br>Bila kita rajin belajar<br>Tentu kita menjadi pintar<br><br>Pesan yang terkandung dalam pantun tersebut adalah...",
+                pilihan: ["A. Membuat pagar harus menggunakan pahat agar kuat.", "B. Pergi ke hulu sangat baik untuk kesehatan tubuh.", "C. Belajar adalah tugas utama seorang anak di sekolah.", "D. Kita harus rajin belajar agar menjadi anak yang pintar."],
+                kunci: "d",
+                pembahasan: "Urutan logis: Siapkan pot (2), Tanam biji (4), Letakkan di matahari (3), Siram (1), dan Tunggu tumbuh (5)."
+            },
+            {
+                soal: `23. Bacalah kalimat berikut!<br>"Wah bagus sekali lukisanmu puji Ibu"<br><br>Perbaikan penggunaan tanda baca yang tepat untuk kalimat tersebut adalah...`,
+                pilihan: [`A. "Wah, bagus sekali lukisanmu!" puji Ibu.`, `B. Wah “bagus sekali lukisanmu!" puji Ibu.`, `C. "Wah, bagus sekali lukisanmu," puji Ibu.`, `D. Wah bagus sekali lukisanmu! puji Ibu.`],
+                kunci: "a",
+                pembahasan: "Koreografer berasal dari kata koreografi yang berarti seni menciptakan dan mengatur gerak tari. Jadi, koreografer adalah penata tari."
+            },
+            {
+                soal: "24. Bacalah teks berikut!<br>Suasana di Terminal Tirtonadi pagi itu sangat ramai. Calon penumpang tampak mengantre di loket tiket dengan tertib. Para sopir bus sibuk mengecek mesin kendaraan sebelum berangkat. Petugas terminal melalui pengeras suara terus mengingatkan jadwal keberangkatan bus jurusan Jakarta dan Surabaya. Hiruk pikuk aktivitas pagi mulai terasa sangat padat di sana.<br><br>Gagasan utama teks di atas adalah ...",
+                pilihan: ["A. antrean penumpang di loket tiket terminal.", "B. keramaian aktivitas di Terminal Tirtonadi pada pagi hari.", "C. kesibukan petugas terminal mengingatkan jadwal.", "D. para sopir bus yang sedang mengecek mesin."],
+                kunci: "b",
+                pembahasan: "Antonim adalah lawan kata. Lawan kata dari 'dangkal' (tidak dalam) adalah 'dalam'."
+            },
+            {
+                soal: "25. Bacalah teks berikut!<br>Menjaga kebersihan lingkungan sekolah merupakan tanggung jawab seluruh warga sekolah. Jika lingkungan sekolah bersih, proses belajar mengajar akan terasa nyaman dan sehat. Sebaliknya, lingkungan yang kotor dapat menjadi sumber penyakit dan mengganggu konsentrasi belajar. Oleh karena itu, diperlukan kerja sama antara siswa, guru, dan karyawan dalam menjaga kebersihan.<br><br>Gagasan utama paragraf di atas adalah ...",
+                pilihan: ["A. lingkungan sekolah yang kotor menyebabkan penyakit.", "B. kenyamanan siswa saat belajar di dalam kelas.", "C. kebersihan lingkungan sekolah adalah tanggung jawab bersama.", "D. tugas karyawan sekolah dalam membersihkan sampah."],
+                kunci: "c",
+                pembahasan: "Ide pokok biasanya terdapat di awal paragraf (kalimat utama). Kalimat pertama membahas tentang kemacetan yang semakin parah."
+            },
+            {
+                soal: "26. Bacalah kalimat berikut!<br>Pohon memiliki peran yang sangat penting bagi keseimbangan alam. Selain menghasilkan oksigen, pohon juga berfungsi sebagai penyerap karbon dioksida yang menyebabkan pemanasan global. Akar pohon pun mampu menahan air tanah sehingga dapat mencegah terjadinya bencana banjir dan tanah longsor. Tanpa adanya pohon, kehidupan di bumi akan terancam.<br><br>Ide pokok bacaan di atas adalah ...",
+                pilihan: ["A. Pohon menghasilkan oksigen untuk bernapas.", "B. Penyebab terjadinya pemanasan global.", "C. Pentingnya peran pohon bagi keseimbangan alam.", "D. Akar pohon yang dapat mencegah banjir."],
+                kunci: "c",
+                pembahasan: "Dalam teks disebutkan memberi makan ayam, memetik sayur, dan membajak sawah. Memerah susu sapi tidak disebutkan."
+            },
+            {
+                soal: "27. Bacalah teks berikut!<br>(1) Komodo adalah hewan karnivora yang sangat berbahaya bagi mangsanya. (2) Air liurnya mengandung ribuan bakteri mematikan yang bisa melumpuhkan lawan dalam waktu singkat. (3) Selain itu, komodo memiliki indra penciuman yang sangat tajam untuk mendeteksi keberadaan mangsa dari jarak jauh. (4) Kecepatan lari hewan ini pun tidak bisa diremehkan saat sedang mengejar buruan.<br><br>Kalimat utama pada teks tersebut terdapat pada nomor ...",
+                pilihan: ["A. 1 ", "B. 2 ", "C. 3 ", "D. 4"],
+                kunci: "a",
+                pembahasan: "Kata kunci 'Mentari pagi', 'embun', 'ayam berkokok', dan 'bangun tidur' menunjukkan latar waktu pagi hari."
+            },
+            {
+                soal: "28. Bacalah teks berikut dengan cermat!<br>Membaca buku secara rutin dapat memperluas wawasan seseorang. Dengan membaca, kita bisa mengetahui informasi dari berbagai belahan dunia tanpa harus pergi ke sana. Selain itu, kebiasaan ini juga melatih konsentrasi dan kemampuan berpikir kritis. Jadi, budaya membaca sangat penting untuk dikembangkan sejak dini bagi generasi muda.<br><br>Topik utama paragraf tersebut adalah ...",
+                pilihan: ["A. Cara mendapatkan informasi dari luar negeri. ", "B. Melatih konsentrasi saat belajar di kelas. ", "C. Pentingnya budaya membaca bagi generasi muda. ", "D. Membaca adalah hobi yang sangat menyenangkan."],
+                kunci: "c",
+                pembahasan: "Menyisihkan uang/tidak membeli barang tak perlu berarti 'hemat'. Senang membantu teman berarti 'dermawan'."
+            },
+            {
+                soal: "29. Syarat sebuah laporan pengamatan yang baik adalah berikut ini, <i>kecuali...</i>",
+                pilihan: ["A. Ditulis berdasarkan data dan fakta yang ditemukan. ", "B. Menggunakan bahasa yang baku dan mudah dipahami. ", "C. Berisi cerita khayalan atau imajinasi penulis. ", "D. Mencantumkan waktu dan tempat pengamatan secara jelas."],
+                kunci: "c",
+                pembahasan: "Amanat adalah pesan moral. Cerita menunjukkan bahwa sikap memaafkan dan kebaikan memulihkan persahabatan."
+            },
+            {
+                soal: "30. Bacalah kalimat berikut!<br>Pemerintah sedang berusaha untuk ningkatkan kesejahteraan para petani di daerah pedesaan melalui program bantuan pupuk subsidi.<br><br>Kesalahan penggunaan kata dalam kalimat di atas ialah …",
+                pilihan: ["A. Berusaha, seharusnya seberusaha. ", "B. Ningkatkan, seharusnya meningkatkan. ", "C. Petani, seharusnya pertani. ", "D. Pedesaan, seharusnya desakan."],
+                kunci: "b",
+                pembahasan: "Semua pilihan (A, B, dan C) tercantum secara tersurat di dalam paragraf tersebut."
+            }
+        ];
+
+        let currentSoal = 0;
+        let jawabanSiswa = new Array(soalData.length).fill(null);
+        let nama = "";
+
+        function lanjutKeQuiz() {
+            const inputNama = document.getElementById('namaSiswa');
+            nama = inputNama.value.trim();
+            if (nama === "") { inputNama.classList.add('is-invalid'); return; }
+            inputNama.classList.remove('is-invalid');
+            document.getElementById('displayNama').innerText = nama;
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            tampilkanSoal(0);
+        }
+
+        function tampilkanSoal(index) {
+            const soal = soalData[index];
+            const container = document.getElementById('soalContainer');
+            let html = `
+                <div class="question-number"><i class="fas fa-feather-alt me-2"></i>Soal No. ${index + 21}</div>
+                <div class="question-text h5 mb-4">${soal.soal}</div>
+                <div class="options">
+            `;
+            soal.pilihan.forEach((pil, i) => {
+                const char = String.fromCharCode(97 + i);
+                const isSelected = jawabanSiswa[index] === char;
+                html += `
+                    <div class="option-card ${isSelected ? 'selected' : ''}" onclick="pilihJawaban('${char}', ${index})">
+                        <input type="radio" name="soal${index}" value="${char}" id="opt${index}${char}" ${isSelected ? 'checked' : ''}>
+                        <label for="opt${index}${char}" class="w-100 mb-0" style="cursor: pointer;">
+                            <span class="fw-bold">${pil.toUpperCase()}</span>
+                        </label>
+                    </div>
+                `;
+            });
+            container.innerHTML = html + '</div>';
+            document.getElementById('questionCounter').innerHTML = `Progres: ${index + 1}/${soalData.length}`;
+            document.getElementById('prevBtn').disabled = index === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (index === soalData.length - 1) {
+                nextBtn.innerHTML = 'Selesai <i class="fas fa-check-double ms-2"></i>';
+                nextBtn.onclick = kirimJawaban;
+            } else {
+                nextBtn.innerHTML = 'Lanjut <i class="fas fa-chevron-right ms-2"></i>';
+                nextBtn.onclick = nextSoal;
+            }
+        }
+
+        function pilihJawaban(option, index) {
+            jawabanSiswa[index] = option;
+            const cards = document.querySelectorAll('.option-card');
+            cards.forEach(c => c.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+        }
+
+        function nextSoal() { if (currentSoal < soalData.length - 1) { currentSoal++; tampilkanSoal(currentSoal); } }
+        function prevSoal() { if (currentSoal > 0) { currentSoal--; tampilkanSoal(currentSoal); } }
+
+        function kirimJawaban() {
+            let benar = 0;
+            jawabanSiswa.forEach((jawab, idx) => { if (jawab === soalData[idx].kunci) benar++; });
+            const nilai = Math.round((benar / soalData.length) * 100);
+            document.getElementById('scoreCircle').innerText = nilai;
+            document.getElementById('hasilNama').innerText = nama;
+            
+            let detailHtml = '<p class="fw-bold">Ringkasan:</p><div class="row">';
+            for (let i = 0; i < soalData.length; i++) {
+                const isBenar = jawabanSiswa[i] === soalData[i].kunci;
+                detailHtml += `<div class="col-6 mb-2 small">${i+21}. ${isBenar ? '✅ Benar' : '❌ Salah'}</div>`;
+            }
+            document.getElementById('detailJawaban').innerHTML = detailHtml + '</div>';
+            
+            const feedback = document.getElementById('feedbackMessage');
+            if (nilai >= 80) { feedback.className = 'alert alert-success'; feedback.innerHTML = 'Hebat! Kemampuan bahasamu sangat baik!'; }
+            else { feedback.className = 'alert alert-warning'; feedback.innerHTML = 'Semangat! Ayo baca lebih banyak lagi agar semakin mahir.'; }
+            
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'block';
+        }
+
+        function resetUjian() {
+            currentSoal = 0;
+            jawabanSiswa = new Array(soalData.length).fill(null);
+            document.getElementById('page3').style.display = 'none';
+            document.getElementById('page1').style.display = 'block';
+            document.getElementById('namaSiswa').value = "";
+        }
+
+        function lihatPembahasan() {
+            let html = '';
+            soalData.forEach((s, i) => {
+                const userJawab = jawabanSiswa[i] ? jawabanSiswa[i].toUpperCase() : '-';
+                const warna = jawabanSiswa[i] === s.kunci ? 'text-success' : 'text-danger';
+                html += `
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <h6><strong>Soal ${i+21}</strong></h6>
+                            <p class="small text-muted">${s.soal}</p>
+                            <hr>
+                            <p class="mb-1">Jawaban Anda: <span class="${warna} fw-bold">${userJawab}</span></p>
+                            <p class="mb-2">Kunci Jawaban: <span class="text-success fw-bold">${s.kunci.toUpperCase()}</span></p>
+                            <div class="p-2 rounded bg-light small"><strong>Pembahasan:</strong> ${s.pembahasan}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('pembahasanContent').innerHTML = html;
+            new bootstrap.Modal(document.getElementById('modalPembahasan')).show();
+        }
+    </script>
+</body>
+</html>
